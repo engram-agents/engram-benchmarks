@@ -740,3 +740,16 @@ Each line is the study lead's own commit. Times are UTC.
     population.
   - Kept: the A3 key as before. I hold no ciphertext copy of my own; the reader's holding copy is the sealed copy
     this rule names. Step (c) is now open to the reader.
+- [key holder] 2026-12-11T22:14Z. CHECK of the sealed second copy's plaintext list against the set the key holder recorded
+  (asked by the study lead, team crossing 55432). Process only; no item content was read, written or displayed.
+  - The recorded set: the 16 encrypted records on the key holder's seat whose ciphertext sha256 equal, 16 of 16, the
+    'cipher' values in the key holder's 2026-11-19 line for the second set (thing 0f3d6471) above. Control: the
+    refused first set on the same seat matches 0 of 16 of those values.
+  - Each of the 16 was decrypted with the key holder's subkey (GnuPG, `gpg --batch -q -d`) straight into sha256,
+    through a pipe: no plaintext file was written. gpg exit status 0 for all 16.
+  - Plaintext sha256: 16 of 16 equal to the 'plain' values in the reader's [reader] entry (engram-benchmarks
+    branch study/beam-tuning-log-2, commit fa9289c, runA-seat-sol.md, last section); 0 differences. None of the 16
+    equals the sha256 of empty input, which is what a failed decrypt into the pipe would have produced.
+  - What this adds to the A3 holder's receipt above: the reader's manifest is now tied to the set the key holder
+    recorded, not only to the reader's own files. With the receipt, the sealed copy decrypts to the bytes the key
+    holder recorded on 2026-11-19.
