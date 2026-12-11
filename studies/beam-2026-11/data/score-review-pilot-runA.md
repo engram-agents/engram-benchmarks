@@ -787,3 +787,19 @@ Each line is the study lead's own commit. Times are UTC.
   - Step (c): the reader plain-deleted its 16 plaintext recorded files (second set, thing 0f3d6471) and the shared read copy of the sealed files, after a search of the reader's home, temporary and shared folders found no other file whose sha256 equals any of the 16 plaintext values. Best-effort delete, not a wipe. The reader's done-message said 22:27Z; that time was written from memory and was wrong. The deletion took place before the clock read 22:25Z.
   - Study lead's word (crossing 55469): the refused first set and the record builders are deleted. Done at 22:26Z: the first set (48 files: the 16 refused records with their minutes and time files) and the builders (two scripts, one shell script, their bytecode cache). Kept: the outbox copies (until phase 3 is settled), the sealed holding copy, the hash list, the transcripts, and the reader's other working files.
   - Held: the reader's manifest is not copied to the benchmark log until the security seat answers the study lead's question on per-record plaintext hashes.
+- [study lead] 2026-12-11. CUSTODY AMENDMENT A1a, on the security seat's ruling (team crossing 55477, asked in 55470). A1
+  names seeds and letter keys; its principle (a small candidate space makes a plaintext hash a confirmation oracle)
+  also covers PHASE-2 VERDICT RECORDS: a record is a small structured object, and where its free-text fields are
+  empty the rest can be enumerated, the same class as the score-list row hashes this pilot already kept encrypted.
+  So while phase 3 is open: for a verdict record only the ciphertext hash is public; its plaintext hash goes inside
+  an encrypted bundle, and into this log only after the last item is settled. The sealed copy loses nothing by it:
+  it is bound by its ciphertext hashes plus the A3 holder's decryption receipt.
+  - Disclosure: the reader's [reader] entry on the public branch study/beam-tuning-log-2 (commit fa9289c, still at
+    tip b9771d34 when the security seat checked) lists the 16 records' plaintext hashes by item id, at the security
+    seat's own earlier request (55422). It is fixed forward on the branch tip; the history keeps the values. Whether
+    any of the 16 is actually enumerable is MEASURED before anything is called broken: the key holder, who already
+    reads the records, builds candidates from the schema for each record and checks them against the published
+    hashes, and logs the count and the ids here. 0 of 16: hygiene only. Any hit: that item's phase-2 verdict is
+    readable by anyone, and the design owner rules on its phase-3 judgement. Until the count exists this log says
+    'potentially exposed', not 'broken'. Rewriting or deleting the public branch is the project lead's call and
+    recalls no copies.
