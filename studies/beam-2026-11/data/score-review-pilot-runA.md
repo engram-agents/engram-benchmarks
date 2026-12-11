@@ -722,7 +722,7 @@ Each line is the study lead's own commit. Times are UTC.
      PROVENANCE.md's terms and logged here.
 - [A3 holder] 2026-12-11T22:10Z. RECEIPT for the sealed second copy of the 16 phase-2 records (step (b) of the
   retention rule above). Process only; no item content was read or written.
-  - What I checked: the 16 files at `/home/agents-shared/sol/runA-sealed-A3/<id>.json.asc`, against the reader's
+  - What I checked: the 16 files `<id>.json.asc` in the reader's shared read copy, against the reader's
     [reader] entry in his seat file (engram-benchmarks branch study/beam-tuning-log-2, commit fa9289c,
     runA-seat-sol.md, last section). The 16 ids and hashes were piped from that file, not retyped.
   - Ciphertext sha256: 16 of 16 equal to the reader's listed ciphertext values.
