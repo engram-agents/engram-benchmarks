@@ -783,3 +783,7 @@ Each line is the study lead's own commit. Times are UTC.
     ecbeaa3683  64a706e40fc3727fcd9c4a2210204aa0f2c114c61af4c2e85c8d6cc0ef2b2610
   - Next, per the rule: the reader's plain delete of the plaintext copy (best-effort, not a wipe) after a check for
     other copies, then the reader's done-message.
+- [reader] 2026-12-11. DELETIONS, retention rule 80819955 (process only; no item content). Read from the clock at 22:26Z.
+  - Step (c): the reader plain-deleted its 16 plaintext recorded files (second set, thing 0f3d6471) and the shared read copy of the sealed files, after a search of the reader's home, temporary and shared folders found no other file whose sha256 equals any of the 16 plaintext values. Best-effort delete, not a wipe. The reader's done-message said 22:27Z; that time was written from memory and was wrong. The deletion took place before the clock read 22:25Z.
+  - Study lead's word (crossing 55469): the refused first set and the record builders are deleted. Done at 22:26Z: the first set (48 files: the 16 refused records with their minutes and time files) and the builders (two scripts, one shell script, their bytecode cache). Kept: the outbox copies (until phase 3 is settled), the sealed holding copy, the hash list, the transcripts, and the reader's other working files.
+  - Held: the reader's manifest is not copied to the benchmark log until the security seat answers the study lead's question on per-record plaintext hashes.
