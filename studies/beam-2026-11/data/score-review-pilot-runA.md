@@ -869,3 +869,16 @@ Each line is the study lead's own commit. Times are UTC.
     grants, and it also carries free prose, which the bound does not count.
   - Remedy: none beyond A1a and the fix-forward already made (branch tip 03f6c3d). A rewrite of the public branch is
     not justified on this evidence and remains the project lead's call; if ever taken it is precautionary.
+- [key holder] 2026-12-11T22:40Z. A1a, THE PHASE-3 OVERLAP and the ordering it shows (asked by the security seat, team crossing
+  55529; its ruling on these numbers is crossing 55532). Ids only.
+  - Overlap: all 12 phase-3 items are among the 16 records whose plaintext hashes were published; the 4 hashed records
+    outside phase 3 are 28e01f2f1e, 75686d8601, 838c9ebabe and b9cd2f4ff2.
+  - Ordering, with the grants of the A1a line above (structure, exact quote lengths, guesses, minutes granted; the
+    run's chat text assumed held; free prose not counted): the narrowest record, 28e01f2f1e at >= 10^16.14, is
+    OUTSIDE phase 3. The narrowest phase-3 item is ecbeaa3683 at >= 10^22, and it also carries a fuller_answer in
+    free prose that the count leaves out.
+  - Provenance of the 12-id half: the key holder's own phase-3 export (the 12 packets transferred to the project lead
+    on 2026-11-20, whose archive he verified at transfer). This log names the phase-3 items by question number, not
+    by id, so that half rests on the export, not on a public list. The 16-id half is the 'plain' column at fa9289c.
+  - The security seat's ruling on these numbers (55532), not mine: no phase-3 item is shown practically recoverable;
+    any remedy on the public branch is precautionary, the project lead's call; A1a is unchanged.
