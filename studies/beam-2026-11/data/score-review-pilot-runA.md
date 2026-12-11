@@ -882,3 +882,9 @@ Each line is the study lead's own commit. Times are UTC.
     by id, so that half rests on the export, not on a public list. The 16-id half is the 'plain' column at fa9289c.
   - The security seat's ruling on these numbers (55532), not mine: no phase-3 item is shown practically recoverable;
     any remedy on the public branch is precautionary, the project lead's call; A1a is unchanged.
+- [study lead] 2026-12-11. MERGE NOTE for branch study/beam-tuning-log-2 (security seat, team crossing 55534). Commit
+  fa9289c, which lists the 16 plaintext hashes, is an ancestor of that branch's tip, so a merge commit or a rebase
+  would carry it into main's history permanently. The study lead's request: merge that branch as a SQUASH, so the
+  tip's content (no plaintext column) lands on main and fa9289c stays on the branch only. If it is ever merged
+  another way, the merge note must say, knowingly, that those values become part of main's history. The merge
+  itself stays with the merge seat and the project lead.
