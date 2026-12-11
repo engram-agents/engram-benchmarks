@@ -842,3 +842,15 @@ Each line is the study lead's own commit. Times are UTC.
     granted value and the message of each quote, and it is not an outsider's position under this schema.
   - Not mine to rule: whether 10^16 is large enough against the hash rates an outsider could bring. That is the
     security seat's call; I report the number and its grants.
+- [key holder] 2026-12-11T22:36Z. CORRECTION to my A1a line above, two points.
+  - The per-record exponents above were rounded to the nearest power, so ten of the sixteen lower bounds were stated
+    too high. Rounded DOWN, the floors are: 1a36f9f8c2 10^29, 28e01f2f1e 10^16, 68b0b61a7f 10^35, 75686d8601 10^29,
+    7ffccc2a02 10^35, 838c9ebabe 10^22, 8c12a3d619 10^48, 98b90f3f4b 10^29, 9eb82dde53 10^75, a04a273228 10^27,
+    b61d7d5c93 10^62, b9cd2f4ff2 10^22, bc682a751a 10^29, bd8f94871e 10^61, e728feacb7 10^33, ecbeaa3683 10^22. The
+    narrowest is unchanged (28e01f2f1e, 10^16.14); the three next are 10^22, not 10^23. The message-granted figure for
+    28e01f2f1e is 10^4.23, so '10^4.2' stands.
+  - What the counts assume: each quote's candidates were counted as distinct windows INSIDE the run's chat text, so
+    both figures already assume the outsider holds the conversation text. The 10^16 floor is the case 'the text is
+    known, the message of each quote is not'; 10^4.2 adds 'the message of each quote is known'. If the conversation
+    text is not available to the outsider, the space is larger than either figure. I have not checked whether that
+    text is public.
