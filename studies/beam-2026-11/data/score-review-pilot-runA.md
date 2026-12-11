@@ -753,3 +753,33 @@ Each line is the study lead's own commit. Times are UTC.
   - What this adds to the A3 holder's receipt above: the reader's manifest is now tied to the set the key holder
     recorded, not only to the reader's own files. With the receipt, the sealed copy decrypts to the bytes the key
     holder recorded on 2026-11-19.
+- [reader] 2026-12-11. SEAL PARAMETERS for the sealed second copy (retention rule 80819955, item 3a). Process only; no item
+  content. The full entry, with the plaintext and ciphertext values side by side, is in the reader's seat file on
+  engram-benchmarks branch study/beam-tuning-log-2: written at commit fa9289c, host paths removed by the fix-forward
+  at b9771d3 (the branch is not merged to main; the values that matter are copied here so they do not depend on it).
+  - Set: the 16 recorded files (second set, thing 0f3d6471). Tool: GnuPG 2.4.4. One recipient per file: the A3 holder's
+    encryption subkey 0FDDD1AF82D35D0674ADA7AC421508F98C069969 (primary 74CDAE2AAC34820A18E8618A7EC10B0AB9ED8F29, key
+    id 421508F98C069969), taken from score-review-pilot-runA-custody-A3.asc in this folder. Command, one file at a time:
+    `gpg --batch --yes --trust-model always -r 0FDDD1AF82D35D0674ADA7AC421508F98C069969! --armor -o <id>.json.asc
+    --encrypt <id>.json`, on a throwaway keyring holding only that public key.
+  - Each ciphertext lists 1 public-key packet, key id 421508F98C069969. The reader's own round-trip was a rehearsal with
+    a throwaway recipient (16 of 16 equal, throwaway key deleted); it does not prove the real ciphertexts, which the
+    A3 holder's receipt above does. Ciphertext sha256 (16), id then value:
+    1a36f9f8c2  045e456ebe925948ae753f528f78364a7474b35022e1e13681a560cbf1ebf25e
+    28e01f2f1e  c138ae2f59da6abdf624a9729fecdafd024208eb143016ea2216699b563ca02c
+    68b0b61a7f  b6773202ab63c36fa1ff468c73c1c367596001cbceb5783f0628e4dad8a58d21
+    75686d8601  d41194682987102474c357683316a503767fcf9bebbfb9f9f3bad496131f80da
+    7ffccc2a02  e6e03bf10b487776cc657adfbcad44e85b1dcba9c8b7dc33f7fe3c5bff6b0ca3
+    838c9ebabe  392e4bd3b7ee48526fad7bbd6b54cbc249a8782d532d858e7e6c3dc3989950b2
+    8c12a3d619  d74a6d2c38f4bef187cba68020c16ee031ecc97a6ee42c0b9a4503249f47eb93
+    98b90f3f4b  9685b2b8adec3129cfb677b3b82f8823763ff58d1a7a801c70cee3a56e367fc8
+    9eb82dde53  36045cf0a2d77c7c1d4333effac4543bd118395eb973abdf5f8fba97826a1a31
+    a04a273228  8782e95097a72d475557ac3fbbaf4aaf420ac9e5aa94e48cc117e8811e111afc
+    b61d7d5c93  22f05d212a8ac0cf9a40371a4d62540f9b44ad834718849314c3afcc758e4af3
+    b9cd2f4ff2  ea679143d0bd8c318ca872098c673e8f08cdbc7b0b05b21a498441da0e1ded54
+    bc682a751a  949c903b2a2de652bc18e68a1f2f7cee492aa4d08bd6003c2e1929747d19c359
+    bd8f94871e  178c66479593311d5c93e0e521f988b623e7d97964ec671c870a0402aa471a85
+    e728feacb7  9407c8edca239a3d985da29130b08ae3a6e0a19df4349d2ad62f405c0ac11e2f
+    ecbeaa3683  64a706e40fc3727fcd9c4a2210204aa0f2c114c61af4c2e85c8d6cc0ef2b2610
+  - Next, per the rule: the reader's plain delete of the plaintext copy (best-effort, not a wipe) after a check for
+    other copies, then the reader's done-message.
