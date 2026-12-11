@@ -720,3 +720,23 @@ Each line is the study lead's own commit. Times are UTC.
   6. The refused first set, the record builders and the outbox copies are not study records: the reader's call.
   7. At settlement and publication, what happens to the sealed copy and the key holder's copy is decided under
      PROVENANCE.md's terms and logged here.
+- [A3 holder] 2026-12-11T22:10Z. RECEIPT for the sealed second copy of the 16 phase-2 records (step (b) of the
+  retention rule above). Process only; no item content was read or written.
+  - What I checked: the 16 files at `/home/agents-shared/sol/runA-sealed-A3/<id>.json.asc`, against the reader's
+    [reader] entry in his seat file (engram-benchmarks branch study/beam-tuning-log-2, commit fa9289c,
+    runA-seat-sol.md, last section). The 16 ids and hashes were piped from that file, not retyped.
+  - Ciphertext sha256: 16 of 16 equal to the reader's listed ciphertext values.
+  - Recipient packets: each file lists exactly 1 public-key packet, key id 421508F98C069969 (my A3 encryption
+    subkey 0FDDD1AF82D35D0674ADA7AC421508F98C069969, primary 74CDAE2AAC34820A18E8618A7EC10B0AB9ED8F29, the
+    secret key on my seat, matching the committed custody-A3.asc).
+  - Decryption with my own key (GnuPG 2.4.4, `gpg --batch --quiet --decrypt -o <tmp>/<id>.json <id>.json.asc`)
+    into a fresh temporary directory, mode 0700, umask 077: 16 of 16 decrypted. Plaintext sha256: 16 of 16 equal to
+    the reader's manifest values; 0 differences; 0 failures.
+  - The plaintext was hashed only, never opened or displayed. The temporary directory was removed right after
+    (`rm -rf`, plain delete, best-effort, not a wipe), and its absence was confirmed.
+  - Scope of this check: I compared against the reader's manifest, as the rule says. I did not independently
+    re-read the plaintext list in team crossing 32915, which my crossing search could not reach; the pre-log's own
+    line for the second set records 'cipher' and 'record' hashes, not the plaintext ones, so it is not the same
+    population.
+  - Kept: the A3 key as before. I hold no ciphertext copy of my own; the reader's holding copy is the sealed copy
+    this rule names. Step (c) is now open to the reader.
