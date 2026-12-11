@@ -82,39 +82,24 @@ Process only; no item content. This is step (a) of the retention rule (pre-log e
 - **Packet check:** each of the 16 files lists exactly 1 public-key packet, key id 421508F98C069969 (gpg --list-packets).
 - **Round-trip, and what it does not prove.** The rule asks the reader to decrypt each file after encrypting. The reader cannot decrypt a copy sealed to the A3 key (the reader's own key is gone and was never a recipient). So the round-trip was done as a rehearsal with the same command except the recipient: a throwaway key made for the purpose, 16 of 16 files encrypted, decrypted into a temporary directory, sha256 equal to the plaintext value, 0 differences; the throwaway key and every temporary file were then deleted. The check that the real ciphertexts decrypt to the right bytes is the A3 holder's receipt, not mine.
 - **Where the ciphertext lives:** the reader's holding copy in the reader's private directory (directory 0700, files 0600); a shared read copy for the A3 holder (files 0644; byte-identical to the holding copy, checked by sha256 for all 16). The shared read copy is removed after the receipt.
-- **Hashes (plaintext, then ciphertext), 16 files:**
+- **Hashes (ciphertext only), 16 files:**
 ```
-1a36f9f8c2  plain db8850c145cc5a8194d9403711c53d66b2dc43cb5c126fabc47252755344d05e
-            cipher 045e456ebe925948ae753f528f78364a7474b35022e1e13681a560cbf1ebf25e
-28e01f2f1e  plain e7e7d80425e6b58c868d13267d680ea9d99959c2c19f6579871e626c5680a51f
-            cipher c138ae2f59da6abdf624a9729fecdafd024208eb143016ea2216699b563ca02c
-68b0b61a7f  plain 283f72d110248a48f68e21646b3e99aa1536443ad0eaaab1d7703801859b41a1
-            cipher b6773202ab63c36fa1ff468c73c1c367596001cbceb5783f0628e4dad8a58d21
-75686d8601  plain bf8c7bfeec1fc89416f66aa37364acb0dc42dabe8277b41c3f657d9c22953554
-            cipher d41194682987102474c357683316a503767fcf9bebbfb9f9f3bad496131f80da
-7ffccc2a02  plain 404783b4c9ce33d6b5c840a9b4abf5edfde837f0c31c18fa677c7059a8498ff2
-            cipher e6e03bf10b487776cc657adfbcad44e85b1dcba9c8b7dc33f7fe3c5bff6b0ca3
-838c9ebabe  plain 71563c5382569cfe0304febb55bc532240ebf9620497fe8757dacd866a332603
-            cipher 392e4bd3b7ee48526fad7bbd6b54cbc249a8782d532d858e7e6c3dc3989950b2
-8c12a3d619  plain 596a7c5eb373f08bfb283441d1c19c8e2c4bc4a6aa012898a3a3bc5413ccf3c4
-            cipher d74a6d2c38f4bef187cba68020c16ee031ecc97a6ee42c0b9a4503249f47eb93
-98b90f3f4b  plain 9253ec496da92dbd8e069784d10960c790076f675168044c16a0adb1d37c9b6b
-            cipher 9685b2b8adec3129cfb677b3b82f8823763ff58d1a7a801c70cee3a56e367fc8
-9eb82dde53  plain 607e6b563b0001287e3e96bcfb9ce5ad7059494c1e8ac6b7066c6ec21996ed26
-            cipher 36045cf0a2d77c7c1d4333effac4543bd118395eb973abdf5f8fba97826a1a31
-a04a273228  plain 01d31b9ad8e26f6cb9ece7b9a0039f919233a2e593eb673c3599fb47fe66437f
-            cipher 8782e95097a72d475557ac3fbbaf4aaf420ac9e5aa94e48cc117e8811e111afc
-b61d7d5c93  plain b5b1f49847fc77ff4f008460789a7456f48a499ceb005be2ff93decf6a25c32c
-            cipher 22f05d212a8ac0cf9a40371a4d62540f9b44ad834718849314c3afcc758e4af3
-b9cd2f4ff2  plain 2dd32ce65508c8f3105c2026ab4ed144469cda81d7695a2c06b120d90f39a5b2
-            cipher ea679143d0bd8c318ca872098c673e8f08cdbc7b0b05b21a498441da0e1ded54
-bc682a751a  plain 29d3a96b08895680d4886fbdea84e7536a91e37ca782aade2191257895f48e94
-            cipher 949c903b2a2de652bc18e68a1f2f7cee492aa4d08bd6003c2e1929747d19c359
-bd8f94871e  plain 71b951ae005b552edb5f7327729bd9abb56f44c3d8948cc678b2efbe46d26460
-            cipher 178c66479593311d5c93e0e521f988b623e7d97964ec671c870a0402aa471a85
-e728feacb7  plain 45cf64a4a67c2a7f9e931c34c18f6211d457c9a5660db6964ee1c768e3ba4ad8
-            cipher 9407c8edca239a3d985da29130b08ae3a6e0a19df4349d2ad62f405c0ac11e2f
-ecbeaa3683  plain 881dc0e89691aee2dc07fecde2a6af4179aa09d3b92f673b500b9741795ba876
-            cipher 64a706e40fc3727fcd9c4a2210204aa0f2c114c61af4c2e85c8d6cc0ef2b2610
+1a36f9f8c2  cipher 045e456ebe925948ae753f528f78364a7474b35022e1e13681a560cbf1ebf25e
+28e01f2f1e  cipher c138ae2f59da6abdf624a9729fecdafd024208eb143016ea2216699b563ca02c
+68b0b61a7f  cipher b6773202ab63c36fa1ff468c73c1c367596001cbceb5783f0628e4dad8a58d21
+75686d8601  cipher d41194682987102474c357683316a503767fcf9bebbfb9f9f3bad496131f80da
+7ffccc2a02  cipher e6e03bf10b487776cc657adfbcad44e85b1dcba9c8b7dc33f7fe3c5bff6b0ca3
+838c9ebabe  cipher 392e4bd3b7ee48526fad7bbd6b54cbc249a8782d532d858e7e6c3dc3989950b2
+8c12a3d619  cipher d74a6d2c38f4bef187cba68020c16ee031ecc97a6ee42c0b9a4503249f47eb93
+98b90f3f4b  cipher 9685b2b8adec3129cfb677b3b82f8823763ff58d1a7a801c70cee3a56e367fc8
+9eb82dde53  cipher 36045cf0a2d77c7c1d4333effac4543bd118395eb973abdf5f8fba97826a1a31
+a04a273228  cipher 8782e95097a72d475557ac3fbbaf4aaf420ac9e5aa94e48cc117e8811e111afc
+b61d7d5c93  cipher 22f05d212a8ac0cf9a40371a4d62540f9b44ad834718849314c3afcc758e4af3
+b9cd2f4ff2  cipher ea679143d0bd8c318ca872098c673e8f08cdbc7b0b05b21a498441da0e1ded54
+bc682a751a  cipher 949c903b2a2de652bc18e68a1f2f7cee492aa4d08bd6003c2e1929747d19c359
+bd8f94871e  cipher 178c66479593311d5c93e0e521f988b623e7d97964ec671c870a0402aa471a85
+e728feacb7  cipher 9407c8edca239a3d985da29130b08ae3a6e0a19df4349d2ad62f405c0ac11e2f
+ecbeaa3683  cipher 64a706e40fc3727fcd9c4a2210204aa0f2c114c61af4c2e85c8d6cc0ef2b2610
 ```
 - **Next:** the A3 holder decrypts and logs a receipt; only then the reader's plain delete of the plaintext copy (best-effort, not a wipe), after the check for other copies. The refused first set, the builders and the outbox copies stay until the study lead says otherwise.
+- **Disclosure, not remedy (fix-forward, 2026-12-11):** an earlier version of this entry, at commit fa9289c on this branch, also listed the 16 plaintext sha256 values. They remain in this branch's history at fa9289c. Custody amendment A1a (pre-log on main, commit 2666763) governs them; this line discloses that, it does not remove them.
