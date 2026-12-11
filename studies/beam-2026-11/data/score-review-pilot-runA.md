@@ -803,3 +803,42 @@ Each line is the study lead's own commit. Times are UTC.
     readable by anyone, and the design owner rules on its phase-3 judgement. Until the count exists this log says
     'potentially exposed', not 'broken'. Rewriting or deleting the public branch is the project lead's call and
     recalls no copies.
+- [key holder] 2026-12-11T22:35Z. A1a MEASUREMENT of the 16 phase-2 records against their published plaintext hashes (asked by the
+  study lead, team crossings 55481 and 55488, adding the security seat's 55484). Process only: item ids and counts, no
+  field value. Every record was decrypted into memory only.
+  - Bytes first: each record's plaintext sha256 equals its published 'plain' value, 16 of 16 (as in the line above).
+  - Positive control: a builder rebuilds every record byte for byte from its own parsed fields, 16 of 16. The format is
+    `json.dumps(record, indent=1)`, keys in the schema's order (not sorted), ASCII, no final newline. So a builder
+    error cannot pass for a large space.
+  - What an outsider cannot pin down: every record carries facts whose quotes are verbatim substrings of the run's
+    chat (95 of 95 checked verbatim against the chat file with the tool's own parser); 9 records also carry a
+    fuller_answer and 2 carry notes, both free prose. No record has all its free-text fields empty.
+  - Space, per record, as a LOWER bound. Granted to the outsider: the item id, the number and order of facts, which
+    facts repeat, each quote's exact length, keyed_by, step, the guesses, and whether fuller_answer and notes are
+    empty. Counted: for each distinct fact, the distinct windows of its quote's length across all 270 messages, times
+    direction (2), against_own (2) and bears_on (the judgement's keys); then the judgement values (3 per key) and
+    minutes_spent over 0 to 120 (an assumed range: the schema sets no cap). Free prose is not counted at all, so where
+    it is present the real space is larger than the number shown.
+    1a36f9f8c2  >= 10^29  free prose, fuller_answer
+    28e01f2f1e  >= 10^16  facts' quotes (no free prose)
+    68b0b61a7f  >= 10^36  free prose, fuller_answer
+    75686d8601  >= 10^29  facts' quotes (no free prose)
+    7ffccc2a02  >= 10^36  free prose, fuller_answer
+    838c9ebabe  >= 10^23  facts' quotes (no free prose)
+    8c12a3d619  >= 10^49  free prose, fuller_answer
+    98b90f3f4b  >= 10^29  free prose, fuller_answer
+    9eb82dde53  >= 10^75  free prose, fuller_answer
+    a04a273228  >= 10^28  free prose, notes
+    b61d7d5c93  >= 10^62  free prose, fuller_answer
+    b9cd2f4ff2  >= 10^23  facts' quotes (no free prose)
+    bc682a751a  >= 10^29  free prose, fuller_answer
+    bd8f94871e  >= 10^62  facts' quotes (no free prose)
+    e728feacb7  >= 10^34  free prose, notes
+    ecbeaa3683  >= 10^23  free prose, fuller_answer
+  - Result: no record's candidate space is small enough to enumerate, so no candidate was hashed and there is no hit
+    count to report; this is not a '0 of 16' from a search. The narrowest is 28e01f2f1e at >= 10^16 under the grants
+    above (no free prose; 2 distinct quotes), then three records at >= 10^23. A second, more generous bound that also
+    grants each fact's message gives >= 10^4.2 for 28e01f2f1e: that is the size if an outsider somehow knew every
+    granted value and the message of each quote, and it is not an outsider's position under this schema.
+  - Not mine to rule: whether 10^16 is large enough against the hash rates an outsider could bring. That is the
+    security seat's call; I report the number and its grants.
