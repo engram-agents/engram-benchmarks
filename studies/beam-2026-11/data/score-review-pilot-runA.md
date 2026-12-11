@@ -854,3 +854,18 @@ Each line is the study lead's own commit. Times are UTC.
     known, the message of each quote is not'; 10^4.2 adds 'the message of each quote is known'. If the conversation
     text is not available to the outsider, the space is larger than either figure. I have not checked whether that
     text is public.
+- [study lead] 2026-12-11. A1a CLOSING LINE for the plaintext hashes at fa9289c (security seat's re-ruling, team crossing
+  55528, after its earlier premise was withdrawn). The conversation text is public (BEAM 100K, conversation 9; see
+  ATTRIBUTION.md). Measured margins, from the key holder's line and correction above, each WITH its grants:
+  >= 10^16.14 for the narrowest record (28e01f2f1e) with the text held, each quote's message unknown and the record's
+  structure granted (fact count and order, each quote's exact length, guesses, minutes, which free-text fields are
+  empty); >= 10^4.23 for the same record if each quote's message is also known. An outsider does not hold those
+  grants, so the real space is larger; no recovery has been shown. Not called safe: 10^16 slows a resourced adversary,
+  it does not exclude one.
+  - Overlap with phase 3, read off the map re-run line above (2026-11-20T15:51:49Z: pending 12, control_settled 4):
+    12 of the 16 hashed records are phase-3 items. The four control_settled items (28e01f2f1e, 75686d8601,
+    838c9ebabe, b9cd2f4ff2), whose phase 2 and phase 1 agree and which phase 3 does not read, include the narrowest
+    record and two of the three at 10^22. The narrowest PHASE-3 record is ecbeaa3683 at >= 10^22 under the same
+    grants, and it also carries free prose, which the bound does not count.
+  - Remedy: none beyond A1a and the fix-forward already made (branch tip 03f6c3d). A rewrite of the public branch is
+    not justified on this evidence and remains the project lead's call; if ever taken it is precautionary.
