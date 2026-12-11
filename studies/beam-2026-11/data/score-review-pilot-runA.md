@@ -688,3 +688,35 @@ Each line is the study lead's own commit. Times are UTC.
   81325cc9eaac1352a1aad4f71ac1cc95b422e7117686f80f9e2bec41ca3e0eae, output sha256
   951909b221fc887cf4daacc591e37e3c435f9d262549ff5c3e75948323bf6287; both stay with the key holder. The 12 phase-3
   items (outcomes status pending): Q1, Q3, Q4, Q5, Q6, Q7, Q8, Q12, Q13, Q14, Q17, Q18.
+- [study lead] 2026-12-11. RETENTION OF THE PHASE-2 READER'S PRIVATE COPIES. The pre-log had no rule for these after
+  phase 2 closed; this entry is that rule, made after the fact and named as such. Sources: the reader's question (team
+  crossing 55406), the key holder (55411, 55412), the study lead (55416, 55421), the security seat (55409, 55413/55414,
+  and its ruling with conditions, 55422), the reader's report (55418).
+  1. Phase-2 records (the 16 recorded files, plaintext sha256 as in the reader's 32915) are kept until the pilot is
+     settled and its files are published under PROVENANCE.md's terms, because line 150 requires two holders for every
+     file and the pilot is not settled. The two holders become: the key holder's plaintext copy, and a SEALED copy held
+     by the reader, encrypted to the A3 non-participant's key (primary 74CDAE2AAC34820A18E8618A7EC10B0AB9ED8F29,
+     encryption subkey 0FDDD1AF82D35D0674ADA7AC421508F98C069969, as in score-review-pilot-runA-custody-A3.asc in this
+     folder), which replaces the reader's plaintext copy. 'Two holders, byte-exact' holds as follows: the sealed
+     holder's bytes are exact under decryption, verified by a round-trip, not by a ciphertext hash.
+  2. Readability: two holders, one readable on a participant seat. The key holder's plaintext copy is that readable
+     copy, and mode 0700 is not a boundary against that seat's own processes. The A3 holder can also read the sealed
+     copy: its protection is that she is a non-participant, not that it is sealed from everyone.
+  3. Before the reader deletes his plaintext copy, in this order: (a) the reader round-trips each file (encrypt;
+     decrypt into a temporary directory; sha256 equal to the manifest's plaintext value; delete the temporary copy)
+     and logs here the seal parameters: tool and version, the exact command, the recipient fingerprint, the file list,
+     where the ciphertext lives, and the 16 ciphertext sha256 values as their own list beside the plaintext ones;
+     (b) the A3 holder decrypts at least one file (all 16 if cheap) with her own key and logs her receipt here,
+     plaintext sha256 equal to the manifest; (c) only then the plain delete of the plaintext copy, labelled
+     best-effort, not a wipe, after a check for other copies (security seat 55409). The reader's done-message names
+     this entry and the A3 receipt.
+  4. Done before this entry, as the reader reports it (55418): the revoked reader key's secret key was deleted (plain
+     delete, best-effort) on the security seat's word (55409), with the key holder and the study lead stating that
+     no outstanding step needs it; the revocation certificate and the public keyring are kept. A content-free
+     manifest of the reader's private directory was written before any delete.
+  5. The reader's session transcripts stay as his seat's record (security seat 55414), under his note in his seat
+     file (commit e0d112b on branch study/beam-tuning-log-2). His measurement: a marker sample of packet text hit 1 of
+     108 live transcripts and 1 of 22 archive files. This rule does not touch them.
+  6. The refused first set, the record builders and the outbox copies are not study records: the reader's call.
+  7. At settlement and publication, what happens to the sealed copy and the key holder's copy is decided under
+     PROVENANCE.md's terms and logged here.
